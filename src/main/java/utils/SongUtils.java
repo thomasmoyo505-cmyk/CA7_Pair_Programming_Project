@@ -3,9 +3,11 @@ package utils;
 import business.Song;
 
 /**
+ * Utility methods for searching and sorting Song objects.
  *
- * @author michelle
+ * @author Mthabisi Moyo and Emmanuel
  */
+
 public class SongUtils {
 
     /**
