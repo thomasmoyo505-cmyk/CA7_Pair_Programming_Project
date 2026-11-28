@@ -16,12 +16,34 @@ public class SongUtils {
      * @param tag The tag to search for.
      * @return An array containing all matching songs, or an empty array if no matches are found.
      */
+    public static Song[] searchByTag(Song[] songs, String tag)
+    {
+        int count = 0;
 
-    public static Song[] searchByTag(Song [] songs, String tag){
-        // todo: ADD searchByTag() LOGIC
-        // Should implement linear search, but not for a single result
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (Song song : songs)
+        {
+            if (song.containsTag(tag))
+            {
+                count++;
+            }
+        }
+
+        Song[] matches = new Song[count];
+
+        int index = 0;
+
+        for (Song song : songs)
+        {
+            if (song.containsTag(tag))
+            {
+                matches[index] = song;
+                index++;
+            }
+        }
+
+        return matches;
     }
+
 
     /**
      * Binary-searches a song array already sorted by title (case-insensitive).
