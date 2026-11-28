@@ -62,9 +62,29 @@ public class PlaylistApplication {
                 case "5":
                     // Student B: sort by title before searching for a song by title.
                     break;
+
                 case "6":
-                    // Student A: select a song and add a tag.
+                    for (int i = 0; i < songs.length; i++)
+                    {
+                        System.out.println((i + 1) + ". " + songs[i].getTitle());
+                    }
+
+                    System.out.print("Select a song: ");
+                    int songChoice = Integer.parseInt(input.nextLine());
+
+                    System.out.print("Enter tag to add: ");
+                    String newTag = input.nextLine();
+
+                    if (songs[songChoice - 1].addTag(newTag))
+                    {
+                        System.out.println("Tag added successfully.");
+                    }
+                    else
+                    {
+                        System.out.println("Tag already exists.");
+                    }
                     break;
+
                 case "7":
                     // Student B: select a song and remove a tag.
                     break;
