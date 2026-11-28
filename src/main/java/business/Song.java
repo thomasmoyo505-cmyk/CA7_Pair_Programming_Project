@@ -234,10 +234,12 @@ public class Song {
     }
 
     /**
-     * Returns a formatted String containing all song details.
+     * Returns a formatted String containing all details of the song,
+     * including its tags in a user-readable format.
      *
      * @return A formatted String representation of the song.
      */
+
     public String format() {
 
         String output = "";
