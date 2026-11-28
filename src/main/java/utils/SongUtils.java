@@ -83,6 +83,22 @@ public class SongUtils {
      *
      * @param songs The songs to sort.
      */
+    public static void sortSongsBySongTitle(Song[] songs)
+    {
+        for (int pass = 0; pass < songs.length - 1; pass++)
+        {
+            for (int i = 0; i < songs.length - 1 - pass; i++)
+            {
+                if (songs[i].getTitle()
+                        .compareToIgnoreCase(songs[i + 1].getTitle()) > 0)
+                {
+                    Song temp = songs[i];
+                    songs[i] = songs[i + 1];
+                    songs[i + 1] = temp;
+                }
+            }
+        }
+    }
 
     public static void sortSongsByNumTags(Song [] songs){
         // todo: ADD sortSongsByNumTags() LOGIC
