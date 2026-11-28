@@ -123,11 +123,82 @@ public class Song {
      * @return true if added, false if already present.
      */
 
-    public boolean removeTag(String tag){
-        // todo: ADD removeTag() LOGIC
-        // Should implement APPROPRIATE delete action
-        // Question to ask yourself: Which is more appropriate here - overwrite or shift?
-        throw new UnsupportedOperationException("Not implemented yet");
+    public boolean addTag(String tag)
+    {
+        if (containsTag(tag))
+        {
+            return false;
+        }
+        String[] newTags = new String[tagCount + 1];
+
+        int insertPosition = 0;
+
+        while (insertPosition < tagCount &&
+                tags[insertPosition].compareToIgnoreCase(tag) < 0)
+        {
+            insertPosition++;
+        }
+
+        for (int i = 0; i < insertPosition; i++)
+        {
+            newTags[i] = tags[i];
+        }
+
+        newTags[insertPosition] = tag;
+
+        for (int i = insertPosition; i < tagCount; i++)
+        {
+            newTags[i + 1] = tags[i];
+        }
+
+        tags = newTags;
+        tagCount++;
+
+        return true;
+    }
+
+    /**
+     * Removes a tag from the song.
+     * Comparisons are case-insensitive.
+     * The remaining tags are shifted to fill the gap.
+     *
+     * @param tag The tag to remove.
+     * @return true if the tag was removed, false if the tag was not found.
+     */
+    public boolean removeTag(String tag)
+    {
+        int removePosition = -1;
+
+        for (int i = 0; i < tagCount; i++)
+        {
+            if (tags[i].equalsIgnoreCase(tag))
+            {
+                removePosition = i;
+                break;
+            }
+        }
+
+        if (removePosition == -1)
+        {
+            return false;
+        }
+
+        String[] newTags = new String[tagCount - 1];
+
+        for (int i = 0; i < removePosition; i++)
+        {
+            newTags[i] = tags[i];
+        }
+
+        for (int i = removePosition + 1; i < tagCount; i++)
+        {
+            newTags[i - 1] = tags[i];
+        }
+
+        tags = newTags;
+        tagCount--;
+
+        return true;
     }
 
     /**
