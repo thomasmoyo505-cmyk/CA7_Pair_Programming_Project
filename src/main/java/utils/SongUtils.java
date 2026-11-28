@@ -77,11 +77,12 @@ public class SongUtils {
         return mostPopular;
     }
 
-    public static void sortSongsBySongTitle(Song [] songs){
-        // todo: ADD sortSongsBySongTitle() LOGIC
-        // Should implement for-loop based bubble sort
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
+    /**
+     * Sorts songs into ascending alphabetical order by title
+     * using Bubble Sort. Comparisons are case-insensitive.
+     *
+     * @param songs The songs to sort.
+     */
 
     public static void sortSongsByNumTags(Song [] songs){
         // todo: ADD sortSongsByNumTags() LOGIC
