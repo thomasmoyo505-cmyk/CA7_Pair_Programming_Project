@@ -118,11 +118,38 @@ public class Song {
         throw new UnsupportedOperationException("Not implemented yet");
     }
 
-    public boolean containsTag(String tag){
-        // todo: ADD containsTag() LOGIC
-        // Should implement binary search
-        throw new UnsupportedOperationException("Not implemented yet");
+    /**
+     * Searches the song's tags using binary search.
+     * Comparisons are performed ignoring case.
+     *
+     * @param tag The tag to search for.
+     * @return true if the tag exists, false otherwise.
+     */
+    public boolean containsTag(String tag) {
+
+        int low = 0;
+        int high = tagCount - 1;
+
+        while (low <= high) {
+
+            int middle = (low + high) / 2;
+
+            int comparison = tag.compareToIgnoreCase(tags[middle]);
+
+            if (comparison == 0) {
+                return true;
+            }
+            else if (comparison < 0) {
+                high = middle - 1;
+            }
+            else {
+                low = middle + 1;
+            }
+        }
+
+        return false;
     }
+
     /**
      * Returns a formatted String containing all song details.
      *
