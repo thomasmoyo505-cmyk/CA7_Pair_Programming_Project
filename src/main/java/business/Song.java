@@ -12,6 +12,18 @@ public class Song {
     private String [] tags;
     private int tagCount;
 
+    /**
+     * Creates a Song object.
+     *
+     * @param title Song title.
+     * @param artist Song artist.
+     * @param album Album name.
+     * @param rating Song rating.
+     * @param genre Song genre.
+     * @param tags Initial tags for the song.
+     */
+
+
     public Song(String title, String artist, String album, double rating, String genre, String[] tags) {
         this.title = title;
         this.artist = artist;
