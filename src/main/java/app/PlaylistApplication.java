@@ -25,8 +25,13 @@ public class PlaylistApplication {
             String choice = input.nextLine();
             switch (choice) {
                 case "1":
-                    // Student A: display all songs using Song.format().
+                    for (Song song : songs)
+                    {
+                        System.out.println(song.format());
+                        System.out.println();
+                    }
                     break;
+
                 case "2":
                     // Student B: sort by song title and display the playlist.
                     break;
