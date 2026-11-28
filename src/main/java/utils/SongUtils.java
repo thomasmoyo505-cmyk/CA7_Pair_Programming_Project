@@ -7,10 +7,16 @@ import business.Song;
  * @author michelle
  */
 public class SongUtils {
+
     /**
      * Returns every song containing the requested tag (case-insensitive).
-     * Use a linear scan and Song.containsTag(); return an empty array if none match.
+     * Uses a linear search and Song.containsTag().
+     *
+     * @param songs The songs to search.
+     * @param tag The tag to search for.
+     * @return An array containing all matching songs, or an empty array if no matches are found.
      */
+
     public static Song[] searchByTag(Song [] songs, String tag){
         // todo: ADD searchByTag() LOGIC
         // Should implement linear search, but not for a single result
