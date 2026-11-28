@@ -38,9 +38,27 @@ public class PlaylistApplication {
                 case "3":
                     // Student B: sort by number of tags and display the playlist.
                     break;
+
                 case "4":
-                    // Student A: search for songs with a specified tag and display matches.
+                    System.out.print("Enter tag: ");
+                    String tag = input.nextLine();
+
+                    Song[] matches = SongUtils.searchByTag(songs, tag);
+
+                    if (matches.length == 0)
+                    {
+                        System.out.println("No matching songs found.");
+                    }
+                    else
+                    {
+                        for (Song song : matches)
+                        {
+                            System.out.println(song.format());
+                            System.out.println();
+                        }
+                    }
                     break;
+
                 case "5":
                     // Student B: sort by title before searching for a song by title.
                     break;
