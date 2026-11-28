@@ -62,6 +62,20 @@ public class SongUtils {
      * @param songs The songs to search.
      * @return The most popular song.
      */
+    public static Song findMostPopular(Song[] songs)
+    {
+        Song mostPopular = songs[0];
+
+        for (int i = 1; i < songs.length; i++)
+        {
+            if (songs[i].getRating() > mostPopular.getRating())
+            {
+                mostPopular = songs[i];
+            }
+        }
+
+        return mostPopular;
+    }
 
     public static void sortSongsBySongTitle(Song [] songs){
         // todo: ADD sortSongsBySongTitle() LOGIC
