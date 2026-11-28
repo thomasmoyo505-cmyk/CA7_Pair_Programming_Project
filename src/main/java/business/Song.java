@@ -114,14 +114,14 @@ public class Song {
                 '}';
     }
 
-    public boolean addTag(String tag){
-        // todo: ADD addTag() LOGIC
-        // Should implement APPROPRIATE insert action
-        // Question to ask yourself: Which is more appropriate here - overwrite or shift?
-        // Reminder: Do not allow duplicate tags to be added!
-        // Reminder: Make sure you insert in SORTED ORDER!
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
+    /**
+     * Adds a tag to the song.
+     * The tag is inserted in alphabetical order.
+     * Comparisons are case-insensitive.
+     *
+     * @param tag The tag to add.
+     * @return true if added, false if already present.
+     */
 
     public boolean removeTag(String tag){
         // todo: ADD removeTag() LOGIC
