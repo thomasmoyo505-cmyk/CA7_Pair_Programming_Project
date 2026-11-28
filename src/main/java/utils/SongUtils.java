@@ -44,7 +44,6 @@ public class SongUtils {
         return matches;
     }
 
-
     /**
      * Binary-searches a song array already sorted by title (case-insensitive).
      * Returns the matching Song, or null if not found.
@@ -55,10 +54,14 @@ public class SongUtils {
         throw new UnsupportedOperationException("Not implemented yet");
     }
 
-    public static Song findMostPopular(Song [] songs){
-        // todo: ADD findMostPopular() LOGIC
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
+    /**
+     * Finds the song with the highest rating.
+     * If multiple songs have the same highest rating,
+     * the first song in the array is returned.
+     *
+     * @param songs The songs to search.
+     * @return The most popular song.
+     */
 
     public static void sortSongsBySongTitle(Song [] songs){
         // todo: ADD sortSongsBySongTitle() LOGIC
