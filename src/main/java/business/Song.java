@@ -123,9 +123,30 @@ public class Song {
         // Should implement binary search
         throw new UnsupportedOperationException("Not implemented yet");
     }
+    /**
+     * Returns a formatted String containing all song details.
+     *
+     * @return A formatted String representation of the song.
+     */
+    public String format() {
 
-    public String format(){
-        // todo: ADD format() LOGIC
-        throw new UnsupportedOperationException("Not implemented yet");
+        String output = "";
+
+        output += "Title: " + title + "\n";
+        output += "Artist: " + artist + "\n";
+        output += "Album: " + album + "\n";
+        output += "Rating: " + rating + "\n";
+        output += "Genre: " + genre + "\n";
+        output += "Tags: ";
+
+        for (int i = 0; i < tagCount; i++) {
+            output += tags[i];
+
+            if (i < tagCount - 1) {
+                output += ", ";
+            }
+        }
+
+        return output;
     }
 }
