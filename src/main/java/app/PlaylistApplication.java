@@ -33,7 +33,17 @@ public class PlaylistApplication {
                     break;
 
                 case "2":
-                    // Student B: sort by song title and display the playlist.
+
+
+                    SongUtils.sortSongsBySongTitle(songs);
+
+                    System.out.println("Songs sorted by title:");
+
+                    for (Song song : songs) {
+
+                        System.out.println(song.format());
+                        System.out.println();
+                    }
                     break;
                 case "3":
                     // Student B: sort by number of tags and display the playlist.
