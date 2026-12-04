@@ -2,6 +2,8 @@ package utils;
 
 import business.Song;
 
+import java.security.PublicKey;
+
 /**
  * Utility methods for searching and sorting Song objects.
  *
@@ -153,8 +155,34 @@ public class SongUtils {
      * Returns the most frequently occurring candidate tag across the songs.
      * Ignore case; break ties in favour of the LAST candidate; return null if none match.
      */
-    public static String findMostCommonTag(Song [] songs, String[] candidateTags){
-        // todo: ADD findMostCommonTag() LOGIC
-        throw new UnsupportedOperationException("Not implemented yet");
+    public static String findMostCommonTag(Song [] songs, String[] candidateTags) {
+
+        public String findMostCommonTag (
+                Song[]songs,
+                String[]candidateTags)
+        {
+            int highestCount = 0;
+            String mostCommonTag = null;
+
+            for (int i = 0; i < candidateTags.length; i++) {
+                int count = 0;
+
+                for (Song song : songs) {
+                    if (song.containsTag(candidateTags[i])) {
+                        count++;
+                    }
+                }
+
+                if (count >= highestCount) {
+                    if (count > 0) {
+                        highestCount = count;
+                        mostCommonTag = candidateTags[i];
+                    }
+                }
+            }
+
+            return mostCommonTag;
+        }
+
     }
-}
+
