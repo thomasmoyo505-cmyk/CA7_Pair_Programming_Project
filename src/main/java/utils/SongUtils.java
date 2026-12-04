@@ -51,9 +51,33 @@ public class SongUtils {
      * Returns the matching Song, or null if not found.
      */
     public static Song searchBySongTitle(Song [] songs, String songTitle){
-        // todo: ADD searchBySongTitle() LOGIC
-        // Should implement binary search
-        throw new UnsupportedOperationException("Not implemented yet");
+        {
+            int low = 0;
+            int high = songs.length - 1;
+
+            while (low <= high)
+            {
+                int middle = (low + high) / 2;
+
+                int comparison =
+                        songTitle.compareToIgnoreCase(songs[middle].getTitle());
+
+                if (comparison == 0)
+                {
+                    return songs[middle];
+                }
+                else if (comparison < 0)
+                {
+                    high = middle - 1;
+                }
+                else
+                {
+                    low = middle + 1;
+                }
+            }
+
+            return null;
+        }
     }
 
     /**
