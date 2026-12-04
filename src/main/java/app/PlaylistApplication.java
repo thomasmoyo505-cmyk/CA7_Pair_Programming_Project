@@ -45,8 +45,17 @@ public class PlaylistApplication {
                         System.out.println();
                     }
                     break;
-                case "3":
-                    // Student B: sort by number of tags and display the playlist.
+
+                    case "3":
+                    SongUtils.sortSongsByNumTags(songs);
+
+                    System.out.println("Songs sorted by number of tags:");
+
+                    for (Song song : songs)
+                    {
+                        System.out.println(song.format());
+                        System.out.println();
+                    }
                     break;
 
                 case "4":
