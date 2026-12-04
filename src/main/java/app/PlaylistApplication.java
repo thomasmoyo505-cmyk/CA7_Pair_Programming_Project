@@ -120,7 +120,22 @@ public class PlaylistApplication {
                     break;
 
                 case "7":
-                    // Student B: select a song and remove a tag.
+                    for (int i = 0; i < songs.length; i++)
+                    {
+                        System.out.println((i + 1) + ". " + songs[i].getTitle());
+                    }
+
+                    System.out.print("Select a song: ");
+                    int removeChoice =
+                            Integer.parseInt(input.nextLine());
+
+                    System.out.print("Enter tag to remove: ");
+                    String tagToRemove = input.nextLine();
+
+                    songs[removeChoice - 1].removeTag(tagToRemove);
+
+                    System.out.println("Tag removed if it existed.");
+
                     break;
 
                 case "8":
