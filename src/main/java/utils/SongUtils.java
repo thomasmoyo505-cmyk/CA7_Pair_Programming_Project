@@ -126,10 +126,27 @@ public class SongUtils {
         }
     }
 
-    public static void sortSongsByNumTags(Song [] songs){
-        // todo: ADD sortSongsByNumTags() LOGIC
-        // Should implement selection sort
-        throw new UnsupportedOperationException("Not implemented yet");
+    public static void sortSongsByNumTags(Song [] songs)
+    {
+        for (int i = 0; i < songs.length - 1; i++)
+        {
+            int largestIndex = i;
+
+            for (int j = i + 1; j < songs.length; j++)
+            {
+                if (songs[j].getTagCount() >
+                        songs[largestIndex].getTagCount())
+                {
+                    largestIndex = j;
+                }
+            }
+
+            Song temp = songs[i];
+            songs[i] = songs[largestIndex];
+            songs[largestIndex] = temp;
+        }
+    }
+
     }
 
     /**
