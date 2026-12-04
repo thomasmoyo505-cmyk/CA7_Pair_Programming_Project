@@ -79,7 +79,22 @@ public class PlaylistApplication {
                     break;
 
                 case "5":
-                    // Student B: sort by title before searching for a song by title.
+                    SongUtils.sortSongsBySongTitle(songs);
+
+                    System.out.print("Enter song title: ");
+                    String searchTitle = input.nextLine();
+
+                    Song foundSong =
+                            SongUtils.searchBySongTitle(songs, searchTitle);
+
+                    if (foundSong == null)
+                    {
+                        System.out.println("Song not found.");
+                    }
+                    else
+                    {
+                        System.out.println(foundSong.format());
+                    }
                     break;
 
                 case "6":
