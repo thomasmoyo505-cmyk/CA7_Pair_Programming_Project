@@ -147,7 +147,29 @@ public class PlaylistApplication {
                     break;
 
                 case "9":
-                    // Student B: supply candidate tags and find the most common tag.
+                    String[] candidateTags =
+                            {
+                                    "pop",
+                                    "rock",
+                                    "drums",
+                                    "danceable",
+                                    "synths",
+                                    "80s",
+                                    "indie",
+                                    "electronic"
+                            };
+
+                    String commonTag =
+                            SongUtils.findMostCommonTag(songs, candidateTags);
+
+                    if (commonTag == null)
+                    {
+                        System.out.println("No common tag found.");
+                    }
+                    else
+                    {
+                        System.out.println("Most common tag: " + commonTag);
+                    }
                     break;
                 case "0":
                     running = false;
