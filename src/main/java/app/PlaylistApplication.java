@@ -132,9 +132,15 @@ public class PlaylistApplication {
                     System.out.print("Enter tag to remove: ");
                     String tagToRemove = input.nextLine();
 
-                    songs[removeChoice - 1].removeTag(tagToRemove);
+                    if (songs[removeChoice - 1].removeTag(tagToRemove))
+                    {
+                        System.out.println("Tag removed successfully.");
+                    }
+                    else
+                    {
+                        System.out.println("Tag not found.");
+                    }
 
-                    System.out.println("Tag removed if it existed.");
 
                     break;
 
@@ -147,20 +153,44 @@ public class PlaylistApplication {
                     break;
 
                 case "9":
-                    String[] candidateTags =
+
+                    String[] candidateTags = new String[100];
+                    int candidateCount = 0;
+
+                    for (Song song : songs)
+                    {
+                        String[] tags = song.getTags();
+
+                        for (int i = 0; i < song.getTagCount(); i++)
+                        {
+                            boolean found = false;
+
+                            for (int j = 0; j < candidateCount; j++)
                             {
-                                    "pop",
-                                    "rock",
-                                    "drums",
-                                    "danceable",
-                                    "synths",
-                                    "80s",
-                                    "indie",
-                                    "electronic"
-                            };
+                                if (candidateTags[j].equalsIgnoreCase(tags[i]))
+                                {
+                                    found = true;
+                                    break;
+                                }
+                            }
+
+                            if (!found)
+                            {
+                                candidateTags[candidateCount] = tags[i];
+                                candidateCount++;
+                            }
+                        }
+                    }
+
+                    String[] finalCandidates = new String[candidateCount];
+
+                    for (int i = 0; i < candidateCount; i++)
+                    {
+                        finalCandidates[i] = candidateTags[i];
+                    }
 
                     String commonTag =
-                            SongUtils.findMostCommonTag(songs, candidateTags);
+                            SongUtils.findMostCommonTag(songs, finalCandidates);
 
                     if (commonTag == null)
                     {
@@ -170,10 +200,13 @@ public class PlaylistApplication {
                     {
                         System.out.println("Most common tag: " + commonTag);
                     }
+
                     break;
+
                 case "0":
                     running = false;
                     break;
+
                 default:
                     System.out.println("Please enter a valid option.");
             }
