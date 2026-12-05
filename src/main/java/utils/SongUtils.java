@@ -2,8 +2,6 @@ package utils;
 
 import business.Song;
 
-import java.security.PublicKey;
-
 /**
  * Utility methods for searching and sorting Song objects.
  *
@@ -52,8 +50,8 @@ public class SongUtils {
      * Binary-searches a song array already sorted by title (case-insensitive).
      * Returns the matching Song, or null if not found.
      */
-    public static Song searchBySongTitle(Song [] songs, String songTitle){
-        {
+    public static Song searchBySongTitle(Song[] songs, String songTitle)
+    {
             int low = 0;
             int high = songs.length - 1;
 
@@ -80,7 +78,7 @@ public class SongUtils {
 
             return null;
         }
-    }
+
 
     /**
      * Finds the song with the highest rating.
@@ -149,40 +147,38 @@ public class SongUtils {
         }
     }
 
-    }
-
     /**
      * Returns the most frequently occurring candidate tag across the songs.
      * Ignore case; break ties in favour of the LAST candidate; return null if none match.
      */
-    public static String findMostCommonTag(Song [] songs, String[] candidateTags) {
+    public static String findMostCommonTag(Song[] songs, String[] candidateTags)
+    {
+        int highestCount = 0;
+        String mostCommonTag = null;
 
-        public String findMostCommonTag (
-                Song[]songs,
-                String[]candidateTags)
+        for (int i = 0; i < candidateTags.length; i++)
         {
-            int highestCount = 0;
-            String mostCommonTag = null;
+            int count = 0;
 
-            for (int i = 0; i < candidateTags.length; i++) {
-                int count = 0;
-
-                for (Song song : songs) {
-                    if (song.containsTag(candidateTags[i])) {
-                        count++;
-                    }
-                }
-
-                if (count >= highestCount) {
-                    if (count > 0) {
-                        highestCount = count;
-                        mostCommonTag = candidateTags[i];
-                    }
+            for (Song song : songs)
+            {
+                if (song.containsTag(candidateTags[i]))
+                {
+                    count++;
                 }
             }
 
-            return mostCommonTag;
+            if (count >= highestCount)
+            {
+                if (count > 0)
+                {
+                    highestCount = count;
+                    mostCommonTag = candidateTags[i];
+                }
+            }
         }
 
+        return mostCommonTag;
     }
+}
 
