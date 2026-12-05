@@ -263,38 +263,3 @@ public class Song {
     }
 }
 
-public boolean removeTag(String tag)
-{
-    int removePosition = -1;
-
-    for (int i = 0; i < tagCount; i++)
-    {
-        if (tags[i].equalsIgnoreCase(tag))
-        {
-            removePosition = i;
-            break;
-        }
-    }
-
-    if (removePosition == -1)
-    {
-        return false;
-    }
-
-    String[] newTags = new String[tagCount - 1];
-
-    for (int i = 0; i < removePosition; i++)
-    {
-        newTags[i] = tags[i];
-    }
-
-    for (int i = removePosition + 1; i < tagCount; i++)
-    {
-        newTags[i - 1] = tags[i];
-    }
-
-    tags = newTags;
-    tagCount--;
-
-    return true;
-}
